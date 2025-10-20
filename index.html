@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Color and Face Shape Analyzer - Gemini 2.5 Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">AI Color & Face Shape Analyzer</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Discover Your Best Colors & Styles</h1>
+        <p>Upload a selfie and let AI reveal your perfect color palette, face shape, and personalized fashion recommendations</p>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Step 1: Upload Photo -->
+        <section class="upload-section" id="uploadSection">
+            <h2>Upload Your Photo</h2>
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="photoInput" accept="image/*" hidden>
+                <label for="photoInput" class="upload-label">
+                    <div class="upload-icon">
+                        <img src="uploadicon.png" alt="Upload icon" width="48" height="48">
+                    </div>
+                    <p>Click to upload or drag & drop</p>
+                    <span class="upload-hint">Best results with clear, well-lit selfies</span>
+                </label>
+            </div>
+            <div class="preview-section hidden" id="previewSection">
+                <canvas id="imageCanvas"></canvas>
+                <div class="preview-actions">
+                    <button id="analyzeBtn" class="primary-btn">Analyze My Look</button>
+                    <button id="changePhotoBtn" class="secondary-btn">Choose A Different Photo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Analysis in Progress -->
+        <section class="analysis-section hidden" id="analysisSection">
+            <h2>Analyzing Your Features</h2>
+            <div class="analysis-status">
+                <div class="loader"></div>
+                <p id="analysisStatus">Detecting facial features...</p>
+            </div>
+        </section>
+
+        <!-- Step 3: Results -->
+        <section class="results-section hidden" id="resultsSection">
+            <h2>Your Personalized Analysis</h2>
+            
+            <!-- Basic Info Card -->
+            <div class="info-card">
+                <div class="info-row">
+                    <div class="info-item">
+                        <h3>Face Shape</h3>
+                        <p id="faceShapeResult" class="result-value">-</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Color Season</h3>
+                        <p id="seasonResult" class="result-value">-</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Undertone</h3>
+                        <p id="undertoneResult" class="result-value">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color Palette Section -->
+            <div class="palette-section">
+                <h3>Your Perfect Color Palette</h3>
+                <div class="palette-grid">
+                    <div class="palette-category">
+                        <h4>Foundation</h4>
+                        <div id="foundationPalette" class="color-swatches"></div>
+                    </div>
+                    <div class="palette-category">
+                        <h4>Lipstick</h4>
+                        <div id="lipstickPalette" class="color-swatches"></div>
+                    </div>
+                    <div class="palette-category">
+                        <h4>Blush</h4>
+                        <div id="blushPalette" class="color-swatches"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fashion Tips -->
+            <div class="tips-section">
+                <h3>Style Recommendations</h3>
+                <div id="fashionTips" class="tips-content"></div>
+                <h4>Necklines</h4>
+                <div id="necklinesDisplay" class="necklines-list"></div>
+            </div>
+
+            <!-- Outfit Gallery -->
+            <div class="gallery-section">
+                <h3>Outfit Inspiration</h3>
+                <div id="outfitGallery" class="outfit-grid"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="result-actions">
+                <button id="tryAnotherBtn" class="primary-btn">Try Another Photo</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Created by KC • For educational and aesthetic purposes only • <a href="mailto:kryscel.ninal@gmail.com">Email me!</a></p>
+        <p>Powered by AI • Google Gemini 2.5 • Pexels</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
+

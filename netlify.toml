@@ -1,0 +1,40 @@
+# Netlify Configuration File
+
+[build]
+  # No build process needed for this static site
+  publish = "."
+  
+  # Functions directory for Gemini version
+  functions = "netlify/functions"
+
+# Redirect rules (optional - for SPA routing if needed later)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+  
+  # Don't redirect API calls
+  conditions = {Role = ["admin"], Country = []}
+
+# Environment variables (set these in Netlify dashboard)
+# GEMINI_API_KEY = "your-key-here"
+# PEXELS_API_KEY = "your-key-here"
+
+# Headers for security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# CORS headers for API functions
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Headers = "Content-Type"
+    Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+

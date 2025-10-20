@@ -1,0 +1,27 @@
+{
+  "name": "ai-color-analyzer",
+  "version": "1.0.0",
+  "description": "AI-Powered Personal Color & Face Shape Analyzer",
+  "main": "index.html",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build needed - static site'",
+    "deploy": "netlify deploy --prod"
+  },
+  "keywords": [
+    "ai",
+    "color-analysis",
+    "face-detection",
+    "beauty",
+    "fashion"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "node-fetch": "^2.6.7"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}
+
